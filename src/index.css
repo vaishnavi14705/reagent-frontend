@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+@layer base {
+  html, body, #root { min-height: 100%; }
+  body { margin: 0; font-family: "Inter", system-ui, sans-serif; background: #070914; color: #eef0fa; }
+}
+
+.aurora {
+  position: fixed; inset: -20%; pointer-events: none;
+  background:
+    radial-gradient(40% 35% at 20% 20%, rgba(139,92,246,.28), transparent),
+    radial-gradient(35% 35% at 80% 10%, rgba(79,140,255,.22), transparent),
+    radial-gradient(35% 30% at 60% 90%, rgba(34,211,238,.14), transparent);
+  animation: drift 22s ease-in-out infinite alternate;
+}
+@keyframes drift { to { transform: translate3d(4%, 3%, 0) scale(1.08); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
