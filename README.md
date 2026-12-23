@@ -1,16 +1,38 @@
-# React + Vite
+$readme = @'
+# ReAgent AI
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+An AI agent platform frontend that monitors its own execution, detects failures and attempts recovery.
 
-Currently, two official plugins are available:
+**Live demo:** https://reagent-frontend.vercel.app
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+> This is a frontend prototype. All tasks, results and recoveries are **simulated demo data**. No AI model or backend is connected yet.
 
-## React Compiler
+## Pages
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Overview, AI Workspace, My Tasks, Documents, Activity History, Recovery Center, Settings.
+The top bar switches between three simulated scenarios: Success, Recovered, Failed.
 
-## Expanding the Oxlint configuration
+## Tech stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+React (JavaScript), Vite, Tailwind CSS, Framer Motion, Lucide icons, Recharts, React Router, Axios.
+
+## Run locally
+
+    git clone https://github.com/vaishnavi14705/reagent-frontend.git
+    cd reagent-frontend
+    npm install
+    Copy-Item .env.example .env
+    npm run dev
+
+Then open http://localhost:5173
+
+## Backend integration
+
+All API calls live in `src/services/api.js`. Mock mode is controlled by `VITE_USE_MOCK` in `.env`.
+Proposed endpoints (not implemented yet): `POST /tasks`, `GET /tasks/{id}`, `POST /documents`.
+Recovery is shown as real only when the backend returns `recovery.confirmed === true`.
+'@
+[System.IO.File]::WriteAllText("$PWD\README.md", $readme, (New-Object System.Text.UTF8Encoding($false)))
+git add .
+git commit -m "Add README with live demo link"
+git push
